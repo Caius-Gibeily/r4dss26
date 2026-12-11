@@ -58,7 +58,7 @@ f_stat <- function(data, values_col, group_col){
            dev = ____, 
            sq = ____) |> 
     summarise(sum(sq)) |> 
-    pull()
+    _____
   
   ssw <- data |> 
     group_by({{group_col}}) |> 
@@ -67,7 +67,7 @@ f_stat <- function(data, values_col, group_col){
            sq = ____) |> 
     summarise(ssq = ____) |> 
     summarise(sum(ssq)) |> 
-    pull()
+    _____
   
   ssb <- tss - ____
   
@@ -77,7 +77,7 @@ f_stat <- function(data, values_col, group_col){
   
   n_obs <- data |> 
     count() |> 
-    pull()
+    _____
   
   tibble(f = (____ / (n_gr - 1)) / (____ / (n_obs - n_gr)))
 }
@@ -91,14 +91,7 @@ f_stat <- function(data, values_col, group_col){
 
   * Use `map()` and the `break_assoc()` function from before to generate 10,000 permuted samples based on `d1`. Call the new object `perms` and leave is as a list object (meaning you can skip the `list_rbind()` step).
 
-  * Next we will use `map()` to cycle through the permuted data sets and apply our very own F-statistic generating function to each of them: 
-
-```{r}
-#| eval: false
-fs <- perms |>
-  map(\(i) f_stat(i, values, shuffled)) |> 
-  list_rbind()
-```
+  * Next, use `map()` to cycle through the permuted data sets and apply our very own F-statistic generating function to each of them. 
 
   * Plot the distribution of F-values. What do notice about the shape of the distribution and how does it compare to null distributions we have looked at before? Remember that the F-statistic is the ratio between the mean SSB and mean SSW. Explain how the fact that the plotted statistic is a ratio affects the shape of the distribution. 
   
@@ -178,7 +171,7 @@ sims_ep <- sims |>
  
   * Now calculate the power using the p-values stored in `sims_ep`. Think about the parameters we used for the simulation. Is an $\eta^2$ of 0.1 small or large (you may want to ask the internet)? How about the sample size? 
 
-  * How bad is the winner's curse in this case? How much greater (in terms of proportion) is the smallest $\eta^2$ associated with a significant p-value than the true $\eta^s$ (what you set `eta_sq` to in the simulation)? 
+  * How bad is the winner's curse in this case? How much greater (in terms of proportion) is the smallest $\eta^2$ associated with a significant p-value than the true $\eta^2$ (what you set `eta_sq` to in the simulation)? 
   
   * Show, by running multiple power simulations, if the power of an ANOVA test is affected by the number of groups in the data analyzed. Keep `total_n` the same and change `n_grps`. Make sure `total_n / n_grps` is an integer, otherwise somewhat unpredictable things can happen.
   
